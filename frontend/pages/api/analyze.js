@@ -1,0 +1,4 @@
+export default async function handler(req,res){ if(req.method!=='POST') return res.status(405).json({error:'Method not allowed'}); const body=req.body||{}; const text=body.text||'';
+const proxy = process.env.NEXT_PUBLIC_API_BASE || process.env.API_BACKEND_URL || '';
+if(proxy){ try{ const r=await fetch(proxy + '/analyze', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(body)}); const j=await r.json(); return res.status(200).json(j);}catch(e){ console.error('proxy fail',e); } }
+const resp = { correct_option:'3', analysis_by_option:{'1':'دام رایج','2':'مفهوم ناقص','3':'درست','4':'ترکیب نادرست'}, trap:'کلمه کلیدی: همیشه/فقط', key_point:'تعریف دقیق + چک مرزها', similar_test:'تستی مشابه برای تمرین', difficulty:'medium', mapping:{stream:'ریاضی',grade:'یازدهم',book:'ریاضی2',chapter:'حد',page:'84',similarity:0.86} }; return res.status(200).json(resp); }

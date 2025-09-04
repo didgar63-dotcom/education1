@@ -1,0 +1,1 @@
+Deploy frontend/ to Vercel. Optionally set NEXT_PUBLIC_API_BASE to external backend URL.

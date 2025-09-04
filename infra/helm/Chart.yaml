@@ -1,0 +1,4 @@
+apiVersion: v2
+name: didgar
+version: 0.1.0
+description: Helm chart skeleton for Didgar

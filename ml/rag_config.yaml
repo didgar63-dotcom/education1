@@ -1,0 +1,12 @@
+embedder:
+  model: intfloat/multilingual-e5-base
+  dim: 768
+retriever:
+  top_k: 8
+  use_hybrid: true
+sources:
+  - name: books_index
+    type: postgres+pgvector
+    conn: postgresql://USER:PASS@HOST:5432/didgar
+ocr: { text: tesseract-fa, math: mathpix }
+explainability: { return_sources: true }

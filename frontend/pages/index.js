@@ -1,0 +1,2 @@
+import Head from 'next/head'; import AnalyzeForm from '../components/AnalyzeForm';
+export default function Home(){ return (<div><Head><title>دیدگر — MVP</title></Head><main className="min-h-screen flex items-center justify-center p-6"><div className="max-w-3xl w-full"><div className="card"><h1 className="text-3xl font-semibold mb-4">خوش آمدی به دیدگر</h1><p className="text-sm text-gray-600 mb-6">MVP — frontend + serverless API (Vercel)</p><AnalyzeForm/></div><footer className="mt-6 text-center text-sm text-gray-500">© Didgar — MVP</footer></div></main></div>); }
